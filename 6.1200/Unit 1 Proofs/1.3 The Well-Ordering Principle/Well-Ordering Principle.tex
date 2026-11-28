@@ -1,0 +1,72 @@
+\section{Well-Ordering Principle [2.1-2.3]}
+
+\subsection{Well-Ordering Proofs}
+
+The Well-Ordering Principle is:\emph{Every non-empty set of non-negative integers has a smallest element.}
+
+\begin{itemize}
+    \item Requires a non-empty set, false for empty set which has no smallest element, as it has no elements
+    \item Requires a set of non-negative integers, false of the set of negative integers, and positive rationals.
+\end{itemize}
+
+\vspace{1mm}
+
+We already took this for granted when proving \(\sqrt{2}\) was irrational.
+
+\subsection{Template for Well Ordering Proofs}
+
+There is a standard way to prove that some \(P(n)\) holds for every non-negative integer \(n\).
+
+1) Define the set, \(C\), of counterexamples to \(P\) being true.
+
+\[C::=\{n \in \mathbb{N} \mid \neg(P(n)) \; \text{is true}\].
+
+2) Assume for proof by contradiction that \(C\) is non-empty.
+
+3) By the Well Ordering Principle, there will be a smallest element, \(n \in C\).
+
+4) Reach a contradiction somehow. Maybe show there is another element of \(C\) smaller than \(n\). Or \(P(n)\) is actually true.
+
+5) Conclude that \(C\) must be empty, hence no counterexamples exist.
+
+\subsubsection{Summing the Integers}
+
+\[1 + 2+3+... +n = \frac{n(n+1)}{2}\], for all non-negative integers \(n\).
+
+\[\sum_{i=1}^n i\]
+
+\begin{proof}
+    By Contradiction.
+
+    Assume the theorem is false. Then, some non-negative integers serve as counterexamples to it. We can collect these in a set:
+
+    \[C::=\{n\in \mathbb{N} \mid 1+2+3+...+n \neq \frac{n(n+1)}{2}\]
+
+    Assuming there are counterexamples, \(C\) is a nonempty set of non-negative integers.
+    So by the Well Ordering Principle, \(C\) has a minimum element, \(c\).
+
+    So \(c\) is the smallest counterexample to the equation.
+
+    So the theorem is false for \(n=c\), but true for all non-negative integers \(n<c\). The theorem is true for \(n=0\) so \(c>0\).
+
+    Hence \(c-1\) is a non-negative integer, and the equation is true for \(c-1\), ie:
+
+    \[1+2+3+...+(c-1)=\frac{(c-1)c}{2}\]
+
+    By adding \(c\) to both sides, 
+
+    \[1+2+3+...+(c-1)+c=\frac{(c-1)c}{2}+c = \frac{c^{2} - c + 2c}{2} = \frac{c(c+1)}{2}\]
+
+    which shows that the theorem does hold for \(c\). 
+
+    This is a contradiction, and hence proved.
+\end{proof}
+
+\subsection{Factoring into Primes}
+
+The Fundamental Theorem of Arithmetic states that every integer greater than one, has a unique expression as a product of prime numbers.
+
+Eg 
+
+\(7=7\), \(6 = 2 \times 3\)
+
